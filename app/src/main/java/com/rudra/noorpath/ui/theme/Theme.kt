@@ -7,43 +7,46 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 
-val EmeraldGreen = Color(0xFF059669)
-val EmeraldGreenDark = Color(0xFF10B981)
-val GoldAccent = Color(0xFFD4AF37)
-val GoldAccentLight = Color(0xFFF5D061)
-val White = Color(0xFFFFFFFF)
-val OffWhite = Color(0xFFF9FAFB)
-val DarkBackground = Color(0xFF121212)
-val DarkSurface = Color(0xFF1E1E1E)
-val DarkText = Color(0xFFE5E7EB)
-val LightText = Color(0xFF1F2937)
-
 private val LightColorScheme = lightColorScheme(
-    primary = EmeraldGreen,
-    onPrimary = White,
-    primaryContainer = EmeraldGreenDark,
+    primary = PrimaryGreen,
+    onPrimary = Color.White,
+    primaryContainer = Emerald100,
+    onPrimaryContainer = Emerald900,
     secondary = GoldAccent,
     onSecondary = LightText,
-    background = OffWhite,
+    secondaryContainer = Emerald50,
+    onSecondaryContainer = Emerald800,
+    tertiary = PrimaryGradientEnd,
+    onTertiary = Color.White,
+    background = BackgroundSoft,
     onBackground = LightText,
-    surface = White,
+    surface = Color.White,
     onSurface = LightText,
-    surfaceVariant = Color(0xFFF3F4F6),
-    onSurfaceVariant = Color(0xFF6B7280)
+    surfaceVariant = LightGray,
+    onSurfaceVariant = SecondaryText,
+    outline = MediumGray,
+    outlineVariant = SoftGray
 )
 
 private val DarkColorScheme = darkColorScheme(
-    primary = EmeraldGreenDark,
-    onPrimary = DarkText,
-    primaryContainer = EmeraldGreen,
+    primary = Emerald400,
+    onPrimary = Color(0xFF003731),
+    primaryContainer = Emerald800,
+    onPrimaryContainer = Emerald100,
     secondary = GoldAccentLight,
-    onSecondary = LightText,
+    onSecondary = Color(0xFF3D2E00),
+    secondaryContainer = Color(0xFF584400),
+    onSecondaryContainer = GoldAccentLight,
+    tertiary = Emerald300,
+    onTertiary = Color(0xFF003731),
     background = DarkBackground,
     onBackground = DarkText,
     surface = DarkSurface,
     onSurface = DarkText,
     surfaceVariant = Color(0xFF374151),
-    onSurfaceVariant = Color(0xFF9CA3AF)
+    onSurfaceVariant = Color(0xFF9CA3AF),
+    outline = Color(0xFF4B5563),
+    outlineVariant = Color(0xFF374151)
 )
 
 @Composable
@@ -55,6 +58,7 @@ fun NoorPathTheme(
 
     MaterialTheme(
         colorScheme = colorScheme,
+        typography = Typography,
         content = content
     )
 }

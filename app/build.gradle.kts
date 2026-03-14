@@ -75,6 +75,14 @@ dependencies {
     implementation(libs.hilt.android)
     ksp(libs.hilt.compiler)
     implementation(libs.androidx.hilt.navigation.compose)
+    // Persian Calendar PrayTimes library for prayer time calculations
+    implementation(libs.persian.calendar.praytimes)
+    // Muslim Data library for Hijri calendar
+    implementation(libs.kosrat.muslimdata)
+    // Retrofit for API calls
+    implementation(libs.retrofit)
+    implementation(libs.retrofit.gson)
+    implementation(libs.okhttp.logging)
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)

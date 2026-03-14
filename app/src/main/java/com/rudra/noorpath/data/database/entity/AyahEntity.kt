@@ -2,9 +2,16 @@ package com.rudra.noorpath.data.database.entity
 
 import androidx.room.Entity
 import androidx.room.Fts4
+import androidx.room.Index
 import androidx.room.PrimaryKey
 
-@Entity(tableName = "ayah")
+@Entity(
+    tableName = "ayah",
+    indices = [
+        Index(value = ["surahId"]),
+        Index(value = ["surahId", "ayahNumber"])
+    ]
+)
 data class AyahEntity(
     @PrimaryKey val id: Int,
     val surahId: Int,

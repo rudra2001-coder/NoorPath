@@ -6,6 +6,7 @@ import androidx.room.Room
 import androidx.room.RoomDatabase
 import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
+import androidx.work.impl.Migration_3_4
 import com.rudra.noorpath.data.dao.AyahDao
 import com.rudra.noorpath.data.dao.BookmarkDao
 import com.rudra.noorpath.data.dao.DuaDao
@@ -33,7 +34,7 @@ import com.rudra.noorpath.data.database.entity.SurahEntity
         BookmarkEntity::class,
         MosqueCacheEntity::class
     ],
-    version = 2,
+    version = 3,
     exportSchema = false
 )
 abstract class NoorPathDatabase : RoomDatabase() {
@@ -46,9 +47,9 @@ abstract class NoorPathDatabase : RoomDatabase() {
     abstract fun mosqueCacheDao(): MosqueCacheDao
 
     companion object {
-        const val DATABASE_VERSION = 2
+        const val DATABASE_VERSION = 3
         
-        val MIGRATION_1_2 = object : Migration(1, 2) {
+        val Migration_3_4 = object : Migration(3, 4, ) {
             override fun migrate(database: SupportSQLiteDatabase) {
                 database.execSQL("""
                     CREATE TABLE IF NOT EXISTS mosque_cache (
@@ -59,9 +60,27 @@ abstract class NoorPathDatabase : RoomDatabase() {
                         longitude REAL NOT NULL,
                         facilities TEXT NOT NULL DEFAULT '',
                         rating REAL,
-                        lastUpdated INTEGER NOT NULL DEFAULT 0
+                        lastUpdated INTEGER NOT NULL DEFAULT 0,
+                        city TEXT NOT NULL DEFAULT '',
+                        country TEXT NOT NULL DEFAULT '',
+                        distance REAL
                     )
                 """.trimIndent())
+
+                // Create indexes for mosque_cache
+                database.execSQL("CREATE INDEX IF NOT EXISTS index_mosque_cache_latitude_longitude ON mosque_cache(latitude, longitude)")
+                database.execSQL("CREATE INDEX IF NOT EXISTS index_mosque_cache_city ON mosque_cache(city)")
+
+                // Create indexes for ayah table
+                database.execSQL("CREATE INDEX IF NOT EXISTS index_ayah_surahId ON ayah(surahId)")
+                database.execSQL("CREATE INDEX IF NOT EXISTS index_ayah_surahId_ayahNumber ON ayah(surahId, ayahNumber)")
+
+                // Create indexes for bookmark table
+                database.execSQL("CREATE INDEX IF NOT EXISTS index_bookmark_surahId_ayahNumber ON bookmark(surahId, ayahNumber)")
+                database.execSQL("CREATE INDEX IF NOT EXISTS index_bookmark_type ON bookmark(type)")
+
+                // Create index for surah table
+                database.execSQL("CREATE INDEX IF NOT EXISTS index_surah_name ON surah(name)")
             }
         }
 
@@ -75,7 +94,7 @@ abstract class NoorPathDatabase : RoomDatabase() {
                     NoorPathDatabase::class.java,
                     "noorpath_database"
                 )
-                    .addMigrations(MIGRATION_1_2)
+                    .addMigrations(Migration_3_4)
                     .build()
                 INSTANCE = instance
                 instance
@@ -83,3 +102,5 @@ abstract class NoorPathDatabase : RoomDatabase() {
         }
     }
 }
+
+

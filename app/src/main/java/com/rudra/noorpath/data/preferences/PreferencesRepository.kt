@@ -39,6 +39,14 @@ class PreferencesRepository @Inject constructor(
         private val LAST_READ_AYAH = intPreferencesKey("last_read_ayah")
         private val DHIKR_COUNT = intPreferencesKey("dhikr_count")
         private val PRAYER_STREAK = intPreferencesKey("prayer_streak")
+        // Manual prayer time settings
+        private val USE_MANUAL_TIMES = booleanPreferencesKey("use_manual_times")
+        private val MANUAL_FAJR = stringPreferencesKey("manual_fajr")
+        private val MANUAL_SUNRISE = stringPreferencesKey("manual_sunrise")
+        private val MANUAL_DHUHR = stringPreferencesKey("manual_dhuhr")
+        private val MANUAL_ASR = stringPreferencesKey("manual_asr")
+        private val MANUAL_MAGHRIB = stringPreferencesKey("manual_maghrib")
+        private val MANUAL_ISHA = stringPreferencesKey("manual_isha")
     }
 
     val calculationMethod: Flow<Int> = dataStore.data.map { it[CALCULATION_METHOD] ?: 2 }
@@ -55,6 +63,15 @@ class PreferencesRepository @Inject constructor(
     val lastReadAyah: Flow<Int> = dataStore.data.map { it[LAST_READ_AYAH] ?: 1 }
     val dhikrCount: Flow<Int> = dataStore.data.map { it[DHIKR_COUNT] ?: 0 }
     val prayerStreak: Flow<Int> = dataStore.data.map { it[PRAYER_STREAK] ?: 0 }
+    
+    // Manual prayer time preferences
+    val useManualPrayerTimes: Flow<Boolean> = dataStore.data.map { it[USE_MANUAL_TIMES] ?: false }
+    val manualFajrTime: Flow<String?> = dataStore.data.map { it[MANUAL_FAJR] }
+    val manualSunriseTime: Flow<String?> = dataStore.data.map { it[MANUAL_SUNRISE] }
+    val manualDhuhrTime: Flow<String?> = dataStore.data.map { it[MANUAL_DHUHR] }
+    val manualAsrTime: Flow<String?> = dataStore.data.map { it[MANUAL_ASR] }
+    val manualMaghribTime: Flow<String?> = dataStore.data.map { it[MANUAL_MAGHRIB] }
+    val manualIshaTime: Flow<String?> = dataStore.data.map { it[MANUAL_ISHA] }
 
     suspend fun getSavedLocation(): Pair<Double, Double> {
         return Pair(
@@ -127,5 +144,54 @@ class PreferencesRepository @Inject constructor(
 
     suspend fun updatePrayerStreak(streak: Int) {
         dataStore.edit { it[PRAYER_STREAK] = streak }
+    }
+
+    // Manual prayer time setters
+    suspend fun setUseManualTimes(useManual: Boolean) {
+        dataStore.edit { it[USE_MANUAL_TIMES] = useManual }
+    }
+
+    suspend fun setManualFajrTime(time: String) {
+        dataStore.edit { it[MANUAL_FAJR] = time }
+    }
+
+    suspend fun setManualSunriseTime(time: String) {
+        dataStore.edit { it[MANUAL_SUNRISE] = time }
+    }
+
+    suspend fun setManualDhuhrTime(time: String) {
+        dataStore.edit { it[MANUAL_DHUHR] = time }
+    }
+
+    suspend fun setManualAsrTime(time: String) {
+        dataStore.edit { it[MANUAL_ASR] = time }
+    }
+
+    suspend fun setManualMaghribTime(time: String) {
+        dataStore.edit { it[MANUAL_MAGHRIB] = time }
+    }
+
+    suspend fun setManualIshaTime(time: String) {
+        dataStore.edit { it[MANUAL_ISHA] = time }
+    }
+
+    // Save all manual times at once
+    suspend fun setAllManualTimes(
+        fajr: String,
+        sunrise: String,
+        dhuhr: String,
+        asr: String,
+        maghrib: String,
+        isha: String
+    ) {
+        dataStore.edit {
+            it[USE_MANUAL_TIMES] = true
+            it[MANUAL_FAJR] = fajr
+            it[MANUAL_SUNRISE] = sunrise
+            it[MANUAL_DHUHR] = dhuhr
+            it[MANUAL_ASR] = asr
+            it[MANUAL_MAGHRIB] = maghrib
+            it[MANUAL_ISHA] = isha
+        }
     }
 }

@@ -3,6 +3,10 @@ package com.rudra.noorpath.di
 import android.content.Context
 import com.rudra.noorpath.data.database.NoorPathDatabase
 import com.rudra.noorpath.data.dao.*
+import com.rudra.noorpath.data.preferences.PreferencesRepository
+import com.rudra.noorpath.data.repository.PrayerLogRepository
+import com.rudra.noorpath.domain.PrayerTimesManager
+import com.rudra.noorpath.network.PrayerApiService
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -53,5 +57,28 @@ object DatabaseModule {
     @Provides
     fun provideMosqueCacheDao(database: NoorPathDatabase): MosqueCacheDao {
         return database.mosqueCacheDao()
+    }
+
+    @Provides
+    @Singleton
+    fun providePreferencesRepository(@ApplicationContext context: Context): PreferencesRepository {
+        return PreferencesRepository(context)
+    }
+
+    @Provides
+    @Singleton
+    fun providePrayerLogRepository(prayerLogDao: PrayerLogDao): PrayerLogRepository {
+        return PrayerLogRepository(prayerLogDao)
+    }
+
+    @Provides
+    @Singleton
+    fun providePrayerTimesManager(
+        @ApplicationContext context: Context,
+        preferencesRepository: PreferencesRepository,
+        prayerLogRepository: PrayerLogRepository,
+        prayerApiService: PrayerApiService
+    ): PrayerTimesManager {
+        return PrayerTimesManager(context, preferencesRepository, prayerLogRepository, prayerApiService)
     }
 }

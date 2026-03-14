@@ -15,16 +15,14 @@ import androidx.navigation.NavController
 
 @Composable
 fun ToolsScreen(navController: NavController) {
-    var selectedTool by remember { mutableStateOf<String?>(null) }
-    
     val tools = listOf(
-        ToolItem("Qibla Compass", "🧭", "Find Qibla direction", "qibla"),
-        ToolItem("Tasbih", "📿", "Digital dhikr counter", "tasbih"),
-        ToolItem("Islamic Calendar", "📅", "Hijri dates", "calendar"),
-        ToolItem("Zakat Calculator", "💰", "Calculate Zakat", "zakat"),
+        ToolItem("Qibla Compass", "🧭", "Find Qibla direction", "qibla_compass"),
+        ToolItem("Tasbih", "📿", "Digital dhikr counter", "tasbih_counter"),
+        ToolItem("Islamic Calendar", "📅", "Hijri dates", "islamic_calendar"),
+        ToolItem("Zakat Calculator", "💰", "Calculate Zakat", "zakat_calculator"),
         ToolItem("Ramadan Tracker", "🌙", "Track fasting", "ramadan"),
-        ToolItem("Dua Library", "🤲", "Collection of duas", "dua"),
-        ToolItem("Hajj Guide", "🕋", "Hajj information", "hajj"),
+        ToolItem("Dua Library", "🤲", "Collection of duas", "dua_library"),
+        ToolItem("Hajj Guide", "🕋", "Hajj information", "hajj_guide"),
         ToolItem("Morning Adhkar", "🌅", "Morning remembrance", "morning_adhkar"),
         ToolItem("Evening Adhkar", "🌆", "Evening remembrance", "evening_adhkar"),
         ToolItem("Mosque Finder", "🏛️", "Find nearby mosques", "mosque_finder"),
@@ -53,20 +51,7 @@ fun ToolsScreen(navController: NavController) {
                 ToolCard(
                     tool = tool,
                     onClick = { 
-                        selectedTool = tool.route
-                        when (tool.route) {
-                            "qibla" -> navController.navigate("qibla_compass")
-                            "tasbih" -> navController.navigate("tasbih_counter")
-                            "calendar" -> navController.navigate("islamic_calendar")
-                            "zakat" -> navController.navigate("zakat_calculator")
-                            "ramadan" -> navController.navigate("ramadan")
-                            "dua" -> navController.navigate("dua_library")
-                            "hajj" -> navController.navigate("hajj_guide")
-                            "morning_adhkar" -> navController.navigate("morning_adhkar")
-                            "evening_adhkar" -> navController.navigate("evening_adhkar")
-                            "mosque_finder" -> navController.navigate("mosque_finder")
-                            "quran_search" -> navController.navigate("quran_search")
-                        }
+                        navController.navigate(tool.route)
                     }
                 )
             }
